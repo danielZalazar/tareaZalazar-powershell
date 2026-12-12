@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090d16">
+<title>Para Ayé ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@500&family=Dancing+Script:wght@500&family=Shadows+Into+Light&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#090d16; --lavanda:#c3b4f0; --dorado:#f5d08a; --amor:#c92a52; --rosa:#ff9db1; --texto:#ece9f6; --suave:#a9a6bf;
+    --vidrio:rgba(255,255,255,.055); --borde:rgba(195,180,240,.2);
+    --titulo:'Cormorant Garamond',Georgia,serif;
+    --cuerpo:'Plus Jakarta Sans',system-ui,sans-serif;
+    --jp:'Noto Serif JP',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--noche);color:var(--texto);font-family:var(--cuerpo);
+    line-height:1.7;min-height:100vh;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%,rgba(201,42,82,.28),transparent 70%),
+      radial-gradient(ellipse 70% 50% at 90% 100%,rgba(201,42,82,.16),transparent 70%);
+  }
+  #cielo,#lluvia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #cielo{z-index:0}
+  #lluvia{z-index:30}
+  main{position:relative;z-index:1}
+  .oculto{display:none!important}
+
+  section{width:min(100% - 36px,680px);margin:0 auto;padding:72px 0}
+  h1,h2,h3{font-family:var(--titulo);font-weight:500;line-height:1.15}
+  h2{font-size:clamp(2rem,7vw,2.8rem);text-align:center;margin-bottom:10px}
+  .jp{font-family:var(--jp);color:var(--lavanda);letter-spacing:.35em;font-size:.8rem;text-align:center}
+  .bajada{text-align:center;color:var(--suave);margin-bottom:36px}
+
+  .vidrio{
+    background:var(--vidrio);border:1px solid var(--borde);border-radius:22px;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+
+  .boton{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font:600 .98rem var(--cuerpo);color:#fff;cursor:pointer;text-decoration:none;
+    background:linear-gradient(135deg,#d9365f,var(--amor) 55%,#9e1b3f);
+    border:0;border-radius:999px;padding:15px 30px;min-height:50px;
+    box-shadow:0 8px 30px rgba(201,42,82,.4);transition:transform .25s,box-shadow .25s;
+  }
+  .boton:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(201,42,82,.65)}
+  .boton.secundario{background:transparent;color:var(--rosa);border:1px solid rgba(255,157,177,.5);box-shadow:none}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
+
+  /* ---------- Etapa 0: sistema ---------- */
+  :root{--neon:#4cc9ff}
+  #etapa0{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:30px 0 110px}
+  .sistema{width:100%;padding:24px 20px;border-color:rgba(76,201,255,.55);box-shadow:0 0 38px rgba(76,201,255,.22),inset 0 0 30px rgba(76,201,255,.06);border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .sis-barra{font-size:.7rem;letter-spacing:.14em;color:var(--neon);margin-bottom:14px;opacity:.85}
+  .sistema h2{font-family:inherit;font-weight:700;font-size:clamp(1.15rem,5vw,1.5rem);color:var(--neon);text-shadow:0 0 14px rgba(76,201,255,.6);text-align:left;margin-bottom:16px}
+  .sis-texto{font-family:var(--cuerpo);font-size:.98rem;color:var(--texto);margin-bottom:22px}
+  .sistema input{width:100%;font:400 16px inherit;font-family:inherit;color:var(--texto);background:rgba(0,0,0,.35);border:1px solid rgba(76,201,255,.5);border-radius:6px;padding:13px 16px;margin-bottom:12px}
+  .sistema .boton{width:100%;border-radius:6px;background:linear-gradient(135deg,#2a7fbf,#4cc9ff);color:#04121c;box-shadow:0 0 24px rgba(76,201,255,.35)}
+  .sis-error{color:#ff8da1;font-size:.86rem;margin-top:14px;min-height:1.2em}
+  .sis-nota{color:var(--suave);font-size:.7rem;margin-top:16px}
+  #holo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle,rgba(20,70,110,.97),rgba(9,13,22,.99) 75%);animation:aparecer .6s both}
+  #holo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(76,201,255,.09) 0 2px,transparent 2px 5px);animation:barrido 5s linear infinite;pointer-events:none}
+  #holo .num{font:700 clamp(3rem,16vw,5.5rem) ui-monospace,Menlo,monospace;color:var(--neon);text-shadow:0 0 30px var(--neon);animation:parpadeo .12s 8}
+  #holo p{font-family:var(--titulo);font-size:clamp(1.5rem,6vw,2.1rem);margin-top:12px;text-shadow:0 0 18px rgba(76,201,255,.7)}
+  @keyframes barrido{to{background-position:0 100px}}
+  @keyframes parpadeo{50%{opacity:.55;transform:translateX(3px)}}
+
+  /* ---------- Prólogo webtoon ---------- */
+  #prologo{padding-bottom:60px}
+  .vineta{margin-bottom:22px;opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}
+  .vineta.visible{opacity:1;transform:none}
+  .vineta.marco{border:1px solid rgba(255,255,255,.18);border-radius:6px;overflow:hidden;background:#0c1120;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .vineta.sin-borde{text-align:center}
+  .ventana{padding:26px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--neon);box-shadow:0 0 30px rgba(76,201,255,.3),inset 0 0 26px rgba(76,201,255,.08);background:rgba(8,24,40,.8)}
+  .ventana b{display:block;color:var(--neon);text-shadow:0 0 12px var(--neon);margin-bottom:12px;font-size:.95rem}
+  .ventana p{font-family:var(--cuerpo);font-size:1rem}
+  .narra{padding:18px 22px 22px;font-family:var(--titulo);font-style:italic;font-size:1.3rem;line-height:1.5}
+  .escena{display:block;width:100%;height:auto}
+  .escena .hilo-oro{fill:none;stroke:var(--dorado);stroke-width:1.8;stroke-dasharray:6 5;animation:fluir 3s linear infinite;filter:drop-shadow(0 0 5px var(--dorado))}
+  .escena .brilla{animation:latir 3s ease-in-out infinite}
+  @keyframes fluir{to{stroke-dashoffset:-44}}
+
+  /* ---------- Puerta: 4 toques ---------- */
+  #puerta{
+    position:relative;z-index:2;width:100%;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
+    background:none;border:0;color:var(--texto);font-family:var(--cuerpo);cursor:pointer;
+    user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  #corazon{font-size:5rem;line-height:1;color:var(--amor);filter:drop-shadow(0 0 22px rgba(232,56,95,.8));transition:transform .3s}
+  #mensaje-toque{font-family:var(--titulo);font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.3}
+  .puntos{display:flex;gap:14px}
+  .puntos i{width:13px;height:13px;border-radius:50%;border:1px solid var(--rosa);transition:background .3s,box-shadow .3s}
+  .puntos i.lleno{background:var(--amor);box-shadow:0 0 12px var(--amor)}
+
+  /* ---------- Etapa 1: inicio ---------- */
+  #inicio{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 0 110px}
+  #inicio h1{font-size:clamp(2.5rem,10vw,4.4rem);margin:18px 0 14px;text-wrap:balance}
+  #inicio .dedicatoria{font-family:var(--titulo);font-style:italic;font-size:clamp(1.3rem,5vw,1.65rem);color:var(--rosa);margin-bottom:26px}
+  .hilo{width:min(100%,420px);height:auto;margin-bottom:32px;overflow:visible}
+  .hilo .linea{fill:none;stroke:#e8385f;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:tejer 3.5s .4s ease forwards}
+  .hilo circle{fill:var(--dorado);filter:drop-shadow(0 0 7px var(--dorado));animation:latir 2.6s ease-in-out infinite}
+  .hilo text{fill:var(--suave);font:400 12px var(--cuerpo);letter-spacing:.12em}
+  @keyframes tejer{to{stroke-dashoffset:0}}
+  @keyframes latir{50%{opacity:.5}}
+
+  /* ---------- Etapa 2: llaves ---------- */
+  .llave{padding:26px 22px;margin-bottom:20px;transition:border-color .5s,box-shadow .5s}
+  .llave.abierta{border-color:rgba(255,92,128,.65);box-shadow:0 0 40px rgba(201,42,82,.3)}
+  .llave-cabeza{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .candado{font-size:1.7rem;width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(195,180,240,.13)}
+  .llave h3{font-size:1.6rem}
+  .pista{color:var(--suave);margin-bottom:16px}
+  .fila{display:flex;gap:10px;flex-wrap:wrap}
+  .fila input{
+    flex:1 1 190px;min-width:0;font:400 16px var(--cuerpo);color:var(--texto);
+    background:rgba(0,0,0,.28);border:1px solid var(--borde);border-radius:999px;padding:13px 20px;
+  }
+  .fila .boton{flex:1 0 auto;padding:13px 26px}
+  .aviso{color:#f2b8c6;font-size:.92rem;margin-top:12px;min-height:1.2em}
+  .temblor{animation:temblor .45s}
+  @keyframes temblor{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .recuerdo{border-top:1px solid var(--borde);padding-top:18px;animation:aparecer .9s ease both}
+  .recuerdo p{font-family:var(--titulo);font-size:1.3rem;line-height:1.55;margin-bottom:12px}
+  @keyframes aparecer{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .progreso{text-align:center;color:var(--dorado);margin-top:26px}
+  #ir-carta{display:flex;margin:18px auto 0}
+
+  /* ---------- Etapa 3: carta ---------- */
+  #carta{animation:escena 1.8s ease both}
+  @keyframes escena{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+  .papel{padding:clamp(26px,7vw,52px) clamp(22px,6vw,48px)}
+  .papel p{
+    font-family:var(--titulo);font-size:clamp(1.28rem,4.6vw,1.45rem);line-height:1.65;margin-bottom:1.15em;
+    opacity:0;transform:translateY(22px);transition:opacity 1.4s ease,transform 1.4s ease;
+  }
+  .papel p.visible{opacity:1;transform:none}
+  .papel p:last-child{margin-bottom:0;color:var(--rosa);font-style:italic;font-weight:500}
+
+  /* ---------- Etapa 4: cierre ---------- */
+  #cierre{text-align:center;padding:48px 0 20px;opacity:0;transition:opacity 1.5s}
+  #cierre.visible{opacity:1}
+  .acciones{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px}
+  #estado{color:var(--lavanda);min-height:1.5em;font-size:.92rem}
+  footer{height:130px}
+
+  .permiso{max-width:340px;margin:0 0 18px;font-size:.78rem;color:var(--suave)}
+
+  /* ---------- Siguiente temporada ---------- */
+  .editor{padding:24px 18px}
+  .opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .opciones label{font-size:.8rem;color:var(--suave)}
+  .opciones select{display:block;width:100%;margin-top:4px;font:400 16px var(--cuerpo);color:var(--texto);background:#171b2e;border:1px solid var(--borde);border-radius:12px;padding:10px}
+  #hoja{display:block;width:100%;min-height:340px;resize:vertical;border:0;border-radius:14px;padding:22px 18px;font-size:1.35rem;line-height:1.6}
+  #hoja::placeholder{color:currentColor;opacity:.45}
+
+  /* ---------- Estilo cómic / Webtoon ---------- */
+  #inicio h1,section:not(#etapa0) h2,.llave h3{
+    font-family:'Bangers','Impact','Arial Black',sans-serif;font-weight:400;font-style:normal;text-transform:uppercase;
+    letter-spacing:.05em;color:#fff;-webkit-text-stroke:7px #090d16;paint-order:stroke fill;
+    text-shadow:3px 4px 0 var(--amor);transform:rotate(-2deg)
+  }
+  #inicio h1{font-size:clamp(2.1rem,10vw,4rem);line-height:1.05;overflow-wrap:anywhere}
+  #inicio .globo{color:#111;font-style:normal;font-family:'Bangers','Impact',sans-serif}
+  section:not(#etapa0) h2{font-size:clamp(2.3rem,9vw,3.3rem)}
+  .llave h3{font-size:1.9rem;transform:none;-webkit-text-stroke:6px #090d16}
+  .boton{font-family:'Bangers','Impact',sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.07em;text-transform:uppercase}
+  .sistema .boton{font-family:inherit;font-weight:700;font-size:.95rem;letter-spacing:0}
+  .panel-comic{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;padding:40px 16px 30px;
+    border:3px solid #ece9f6;border-radius:4px;background:rgba(9,13,22,.6);box-shadow:8px 8px 0 var(--amor)}
+  .onoma-fijo,.onoma-tap{font-family:'Bangers','Impact',sans-serif;color:#fff;-webkit-text-stroke:7px #090d16;paint-order:stroke fill;text-shadow:3px 3px 0 var(--amor);letter-spacing:.06em;white-space:nowrap}
+  .onoma-fijo{position:absolute;top:-24px;right:10px;font-size:2.1rem;transform:rotate(7deg) skew(-8deg)}
+  .globo,#mensaje-toque{position:relative;background:#fff;color:#111;border:3px solid #111;border-radius:50% / 60%;
+    font-family:'Bangers','Impact',sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;
+    padding:18px 28px;line-height:1.2;box-shadow:4px 4px 0 var(--amor)}
+  .globo{font-size:clamp(1.3rem,5.4vw,1.7rem);max-width:400px;margin-bottom:34px}
+  .globo::after,#mensaje-toque::after{content:"";position:absolute;left:46%;bottom:-17px;width:22px;height:22px;background:#fff;
+    border-right:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg) skew(10deg,10deg)}
+  #mensaje-toque{font-size:clamp(1.35rem,6vw,1.9rem);max-width:340px;margin-bottom:6px}
+  #sub-toque{font-family:'Bangers','Impact',sans-serif;font-size:1.35rem;letter-spacing:.07em;color:var(--rosa);text-shadow:2px 2px 0 #090d16;min-height:1.6rem}
+  .onoma-tap{position:fixed;z-index:70;pointer-events:none;font-size:3.4rem;animation:pop 1s ease-out forwards}
+  @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3) rotate(var(--giro));opacity:1}30%{transform:translate(-50%,-60%) scale(1.25) rotate(var(--giro))}100%{transform:translate(-50%,-130%) scale(1) rotate(var(--giro));opacity:0}}
+
+  /* ---------- Prólogo: cómic ---------- */
+  .vineta.marco{border:3px solid #ece9f6;border-radius:3px;box-shadow:7px 7px 0 var(--amor)}
+  .vineta.marco:nth-of-type(odd){transform:rotate(-.7deg)}
+  .vineta.marco:nth-of-type(even){transform:rotate(.7deg)}
+  .vineta.marco.visible{transform:none}
+  .vineta.marco.visible:nth-of-type(odd){transform:rotate(-.7deg)}
+  .vineta.marco.visible:nth-of-type(even){transform:rotate(.7deg)}
+  .vineta.ventana{border-color:var(--neon)}
+  .ventana b,.ventana p,.narra{
+    font-family:'Bangers','Impact','Arial Black',sans-serif;font-weight:400;font-style:normal;color:var(--rosa);
+    letter-spacing:.06em;-webkit-text-stroke:5px #090d16;paint-order:stroke fill;text-shadow:2px 3px 0 var(--amor);
+    text-transform:uppercase;line-height:1.35
+  }
+  .ventana b{font-size:1.25rem;margin-bottom:10px}
+  .ventana p,.narra{font-size:1.3rem}
+  .narra{margin:0;background:#0c1120;border-top:3px solid #ece9f6;padding:16px 20px 20px}
+  .escena .hilo-oro2{animation:fluir 3s linear infinite}
+  #img-dibujo{width:100%;height:auto;background:#fff}
+
+  .decision{width:min(100%,340px);min-height:58px;font-size:1.25rem;line-height:1.15;text-align:center}
+  .cobayo-wrap{display:flex;flex-direction:column;align-items:center;margin:0 0 22px}
+  .cobayo{width:min(220px,60vw);height:auto;animation:flota 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+  .cobayo-wrap .globo{margin-bottom:26px;font-size:clamp(1.15rem,4.8vw,1.45rem)}
+  .corazon-flota{animation:latir 2.2s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-8px)}}
+  #fin{min-height:70vh;padding-top:120px}
+
+  /* ---------- Historia real ---------- */
+  .cap{font-size:clamp(1.7rem,7vw,2.3rem)!important;margin:10px 0 0}
+  .fecha{display:block;background:var(--amor);color:#fff;font-family:'Bangers','Impact',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-bottom:3px solid #ece9f6;font-size:1.05rem}
+  .chat{padding:16px 14px 6px;display:flex;flex-direction:column}
+  .burbuja{max-width:86%;padding:10px 15px;margin:0 0 11px;border:3px solid #111;border-radius:18px;font-family:'Bangers','Impact',sans-serif;letter-spacing:.04em;text-transform:uppercase;font-size:1.08rem;line-height:1.3;color:#111;box-shadow:3px 3px 0 var(--amor)}
+  .burbuja.yo{align-self:flex-end;background:#fff;border-bottom-right-radius:4px}
+  .burbuja.ella{align-self:flex-start;background:#ffd0d8;border-bottom-left-radius:4px}
+  .sfx{align-self:center;margin:0 0 11px;font-family:'Bangers','Impact',sans-serif;color:var(--suave);letter-spacing:.1em;font-size:1rem}
+  #grilla .pulso{animation:latir 1.8s ease-in-out infinite}
+
+  /* ---------- La carta: como si él se la dijera ---------- */
+  .ayudas-carta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:-14px 0 22px}
+  .boton.chico{font-size:.95rem;min-height:42px;padding:8px 18px}
+  .papel p{font-family:'Caveat','Cormorant Garamond',cursive;font-size:clamp(1.5rem,5.6vw,1.8rem);line-height:1.45;font-weight:500;color:#f6ead9;opacity:1;transform:none;transition:none;margin-bottom:1.05em}
+  .papel p.saludo{font-size:clamp(2rem,7.5vw,2.4rem);color:var(--rosa)}
+  .papel p.pregunta{color:var(--rosa);font-size:clamp(1.65rem,6.2vw,2rem)}
+  .papel p.firma{font-family:'Dancing Script','Caveat',cursive;font-style:normal;font-weight:500;font-size:clamp(1.8rem,7vw,2.2rem);color:var(--rosa);text-align:right;margin:1.2em 0 0;line-height:1.25}
+  .nota-ivan{max-width:420px;margin:0 auto 26px;padding:18px 22px;border:1px solid var(--borde);border-radius:18px;background:var(--vidrio);text-align:center}
+  .nota-ivan p{font-family:'Caveat','Cormorant Garamond',cursive;font-size:clamp(1.45rem,5.4vw,1.7rem);line-height:1.4;color:#f6ead9}
+  .nota-ivan span{display:block;margin-top:8px;font-family:'Dancing Script','Caveat',cursive;font-size:1.5rem;color:var(--rosa)}
+  .fr{opacity:0;filter:blur(5px);transition:opacity 1.2s ease,filter 1.2s ease}
+  .fr.on{opacity:1;filter:none}
+  .latido{animation:latido 1.2s ease-out 2}
+  @keyframes latido{0%,40%{transform:scale(1)}15%{transform:scale(1.04)}30%{transform:scale(1.02)}}
+
+  /* ---------- Reproductor ---------- */
+  #reproductor{
+    position:fixed;z-index:40;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    width:min(360px,100% - 24px);padding:8px 10px;display:flex;align-items:center;gap:8px;border-radius:18px;background:rgba(18,22,38,.82);
+  }
+  .rep-fila{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+  #titulo-pista{flex:1;min-width:0;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .control{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--borde);background:var(--vidrio);color:var(--dorado);cursor:pointer;display:grid;place-items:center}
+  .control svg{width:16px;height:16px;fill:currentColor}
+  #volumen{width:72px;flex:none;accent-color:var(--dorado)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cielo" aria-hidden="true"></canvas>
+<canvas id="lluvia" aria-hidden="true"></canvas>
+
+<main>
+  <!-- ========== ETAPA 0: IDENTIFICACIÓN ========== -->
+  <section id="etapa0">
+    <div class="sistema vidrio">
+      <p class="sis-barra">▮ SISTEMA · CONEXIÓN NO VERIFICADA</p>
+      <h2>[Escenario Oculto: Identidad Desconocida]</h2>
+      <p class="sis-texto">Una constelación anónima ha abierto este capítulo para vos. No usa su nombre real aquí, pero es alguien que solía perder la batalla contra el reloj a las 4 de la mañana, que colecciona errores de teclado en lugar de borrarlos, que alguna vez hizo volar una torta como un cañón y cuya probabilidad de cruzarse con vos era de 1 en 1.500. ¿Sabés quién está detrás de esta pantalla?</p>
+      <form id="form-id" novalidate>
+        <input id="nombre" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribí su nombre…" aria-label="Nombre de la constelación">
+        <button class="boton" type="submit">Revelar identidad</button>
+      </form>
+      <p class="sis-error" id="pista-id" aria-live="polite"></p>
+      <p class="sis-nota">[Registro activo] Lo que escribas en esta ventana se le informa al Operador.</p>
+    </div>
+  </section>
+
+  <!-- ========== PUERTA: 4 TOQUES ========== -->
+  <button id="puerta" type="button" class="oculto">
+    <span id="corazon" aria-hidden="true">♥</span>
+    <span id="mensaje-toque" aria-live="polite">Tocá la pantalla, Ayé</span>
+    <span id="sub-toque" aria-hidden="true">Te faltan 4 toques</span>
+    <span class="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ========== ETAPA 1 ========== -->
+  <section id="inicio" class="oculto"><div class="panel-comic"><span class="onoma-fijo" aria-hidden="true">¡EMPIEZA!</span>
+    <div class="jp" lang="ja">運命の赤い糸</div>
+    <h1>3.220 km y una probabilidad casi imposible</h1>
+    <p class="dedicatoria globo">Para Ayé, mi hada de los sueños.</p>
+    <svg class="hilo" viewBox="0 0 400 110" role="img" aria-label="Un hilo rojo une el norte y el sur de Argentina">
+      <path class="linea" d="M30 35 C 100 -15, 150 105, 205 60 S 300 0, 370 65"/>
+      <circle cx="30" cy="35" r="6"/><circle cx="370" cy="65" r="6"/>
+      <text x="30" y="68" text-anchor="middle">NORTE</text>
+      <text x="370" y="96" text-anchor="middle">SUR</text>
+    </svg>
+    <p class="permiso" id="nota-avisos"></p>
+    <button class="boton" id="comenzar">✦ Comenzar nuestra historia</button>
+  </div></section>
+
+  <!-- ========== PRÓLOGO WEBTOON ========== -->
+  <section id="prologo" class="oculto">
+    <div class="jp" lang="ja">プロローグ</div>
+    <h2>Prólogo</h2>
+    <p class="bajada">Baja despacito ja.</p>
+
+    <div class="vineta marco ventana">
+      <b>[Sistema del Destino]</b>
+      <p>Se ha detectado una anomalía en la probabilidad: 1 en 1.500. Dos lectores en extremos opuestos del mapa (Salta — Tierra del Fuego, 3.220 km) han coincidido en la misma historia.</p>
+    </div>
+
+    <div class="vineta marco">
+      <svg class="escena" viewBox="0 0 400 300" role="img" aria-label="Dos personas, una en Salta y otra en Tierra del Fuego, frente a sus pantallas, unidas por un hilo dorado bajo la luna">
+        <defs>
+          <pattern id="medio" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#3a3f8f"/><circle cx="6" cy="6" r="1.6" fill="#3a3f8f"/></pattern>
+          <radialGradient id="luz"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="#121744"/>
+        <rect width="400" height="300" fill="url(#medio)" opacity=".55"/>
+        <g stroke="#ffd36b" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M200 150L200 128M200 150L222 134M200 150L178 134M200 150L228 156M200 150L172 156"/></g>
+        <circle cx="338" cy="52" r="26" fill="#fff3c4" stroke="#111" stroke-width="3.5"/>
+        <circle cx="330" cy="46" r="5" fill="#f2e0a0" stroke="#111" stroke-width="2"/><circle cx="346" cy="60" r="3.5" fill="#f2e0a0" stroke="#111" stroke-width="2"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(40 40) scale(1.1)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(120 78) scale(0.8)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(250 36) scale(1)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(205 98) scale(0.7)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(380 130) scale(0.8)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(30 130) scale(0.7)" fill="#ffd36b" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M0 262 L0 214 L40 236 L78 205 L116 240 L150 226 L170 262Z" fill="#2c2260" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M230 262 L262 216 L300 228 L340 190 L400 224 L400 262Z" fill="#2c2260" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect y="258" width="400" height="42" fill="#0b0e26" stroke="#111" stroke-width="3.5"/>
+        <path d="M126 232 C 160 70, 250 40, 274 142" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+        <path d="M126 232 C 160 70, 250 40, 274 142" fill="none" stroke="#ffd36b" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 9" class="hilo-oro2"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(168 110) scale(0.9)" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(232 74) scale(0.9)" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="82" cy="205" r="16" fill="#f2c9a0" stroke="#111" stroke-width="3.5"/>
+        <path d="M66 203 Q70 182 84 186 Q98 184 98 203 Q90 192 66 203Z" fill="#3a2418" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50 238 Q52 218 82 218 Q112 218 114 238Z" fill="#7b4bd1" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="42" y="222" width="86" height="42" rx="4" fill="#9ec3ff" stroke="#111" stroke-width="4"/>
+        <circle cx="85" cy="243" r="22" fill="url(#luz)"/>
+        <text x="85" y="250" text-anchor="middle" font-size="22" fill="#111">♥</text>
+        <path d="M30 264 H140 L134 271 H36Z" fill="#cfd4e8" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="318" cy="112" r="16" fill="#f2c9a0" stroke="#111" stroke-width="3.5"/>
+        <path d="M300 116 Q296 92 318 92 Q340 92 336 116 L342 148 Q330 138 330 122 Q326 106 318 106 Q310 106 306 122 Q306 138 294 148Z" fill="#6b3a24" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M286 148 Q288 128 318 128 Q348 128 350 148Z" fill="#ff7d9b" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="276" y="136" width="86" height="42" rx="4" fill="#ffc2d0" stroke="#111" stroke-width="4"/>
+        <circle cx="319" cy="157" r="22" fill="url(#luz)"/>
+        <text x="319" y="164" text-anchor="middle" font-size="22" fill="#111">♥</text>
+        <path d="M268 178 H372 L366 185 H274Z" fill="#cfd4e8" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <g class="globo-svg"><ellipse cx="170" cy="190" rx="26" ry="16" fill="#fff" stroke="#111" stroke-width="3"/><path d="M148 198 L132 212 L158 204Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="170" y="196" text-anchor="middle" font-size="16" font-family="Bangers,Impact,sans-serif" fill="#111">¿HOLA?</text></g>
+        <g class="globo-svg"><ellipse cx="228" cy="130" rx="26" ry="16" fill="#fff" stroke="#111" stroke-width="3"/><path d="M250 140 L268 150 L246 144Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="228" y="136" text-anchor="middle" font-size="16" font-family="Bangers,Impact,sans-serif" fill="#111">¡HOLA!</text></g>
+        <text x="200" y="24" text-anchor="middle" font-size="26" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="5" paint-order="stroke" letter-spacing="2" transform="rotate(-4 200 24)">¡TING!</text>
+        <text x="86" y="290" text-anchor="middle" font-size="17" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4" paint-order="stroke" letter-spacing="2">SALTA</text>
+        <text x="308" y="290" text-anchor="middle" font-size="14" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4" paint-order="stroke" letter-spacing="2">TIERRA DEL FUEGO</text>
+      </svg>
+      <p class="narra">Al principio parecía solo una historia más sobre código y proyectos… pero capítulo a capítulo, una voz tranquila cambió todo el guion.</p>
+    </div>
+
+
+    <!-- ===== CAPÍTULO 1: una noche cualquiera ===== -->
+    <div class="vineta sin-borde"><h2 class="cap">Capítulo 1: Una noche cualquiera</h2></div>
+
+    <div class="vineta marco">
+      <span class="fecha">Inicios de mayo · 22:30</span>
+      <svg class="escena" viewBox="0 0 400 220" role="img" aria-label="Una habitación de noche: alguien acostado mira su celular, que ilumina su cara. El reloj marca las 22:30">
+        <defs><pattern id="medio2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#2f347f"/><circle cx="6" cy="6" r="1.5" fill="#2f347f"/></pattern>
+        <radialGradient id="luzcel"><stop offset="0" stop-color="#bfe3ff" stop-opacity=".7"/><stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="220" fill="#0e1230"/><rect width="400" height="220" fill="url(#medio2)" opacity=".6"/>
+        <rect x="262" y="22" width="104" height="82" rx="3" fill="#161b4a" stroke="#111" stroke-width="4"/>
+        <path d="M314 22V104M262 63H366" stroke="#111" stroke-width="3"/>
+        <circle cx="342" cy="44" r="11" fill="#fff3c4" stroke="#111" stroke-width="2.5"/>
+        <circle cx="200" cy="52" r="24" fill="#fff" stroke="#111" stroke-width="4"/>
+        <path d="M200 52 L191 43 M200 52 L200 69" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><circle cx="200" cy="52" r="2.5" fill="#111"/>
+        <rect x="14" y="112" width="14" height="92" rx="3" fill="#6b4a2f" stroke="#111" stroke-width="3.5"/>
+        <rect x="28" y="152" width="352" height="40" rx="6" fill="#7b5bd1" stroke="#111" stroke-width="4"/>
+        <ellipse cx="66" cy="142" rx="36" ry="13" fill="#fff6f2" stroke="#111" stroke-width="3.5"/>
+        <circle cx="78" cy="128" r="17" fill="#f2c9a0" stroke="#111" stroke-width="3.5"/>
+        <path d="M62 126 Q66 106 82 110 Q96 112 94 126 Q84 116 62 126Z" fill="#3a2418" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M92 136 L360 134 Q368 156 354 168 L96 168Z" fill="#2c5fa8" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="126" cy="112" r="40" fill="url(#luzcel)"/>
+        <rect x="112" y="98" width="24" height="38" rx="4" transform="rotate(-12 124 117)" fill="#d9efff" stroke="#111" stroke-width="3.5"/>
+        <text x="330" y="196" text-anchor="middle" font-size="26" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="5" paint-order="stroke" letter-spacing="2" transform="rotate(-5 330 196)">22:30</text>
+        <text x="150" y="82" font-size="22" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="5" paint-order="stroke" letter-spacing="2" transform="rotate(8 150 82)">¡SWIPE!</text>
+      </svg>
+      <p class="narra">Me acosté a descansar, como cualquier noche. Me salió un reel: Samsung Innovation Campus llegaba a Salta y se podía preinscribir. «Me anotó, total no pierdo nada», pensé… y me anoté.</p>
+      <p class="narra">Quizás, a 3.220 km, alguien también dijo - Me Interesa, Me insribire.. Todavía no lo sabíamos.</p>
+    </div>
+
+    <div class="vineta marco ventana">
+      <b>[Misión aceptada]</b>
+      <p>Semanas después: una entrevista por teléfono. Yo pensaba que no me iban a elegir. A la semana llegó un mail: «Fuiste Seleccionado».</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">1.500 salteños preinscriptos</span>
+      <svg id="grilla" class="escena" viewBox="0 0 400 240" role="img" aria-label="Mil quinientos puntos, dos de ellos brillan y están unidos por un hilo"></svg>
+      <p class="narra">Entré. Elegí el turno mañana porque me quedaba más cómodo. </p>
+      <p class="narra">Si ese día no veia ese reel, si no me seleccionaban o si elegía otro turno o si no me hubieras respondido, nunca nos hubiéramos cruzado.</p>
+    </div>
+
+    <!-- ===== CAPÍTULO 2: un equipo, un mensaje ===== -->
+    <div class="vineta sin-borde"><h2 class="cap">Capítulo 2: Alguien respondió</h2></div>
+
+    <div class="vineta marco">
+      <span class="fecha">Septiembre · el Capstone </span>
+      <div class="chat">
+        <div class="burbuja yo">Hola ¿Tenes equipo para el Capstone? (preguntaba)</div>
+        <p class="sfx">… Nadie me habia respondido.. hasta que …</p>
+        <div class="burbuja ella">1 mensaje nuevo: Ayelen</div>
+        <div class="burbuja yo">Hola ¿Tenes equipo para el Capstone?</div>
+        <div class="burbuja ella">Hola, no no tengo</div>
+        <div class="burbuja yo">¿Querés ser de mi equipo?</div>
+        <div class="burbuja ella">¡Sí!</div>
+      </div>
+      <p class="narra">Mandé mensajes por Zoom y nadie contestaba. Hasta que una vez, alguien respondió. Era ella.</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">11 de septiembre · 11:59</span>
+      <div class="chat">
+        <div class="burbuja yo">…quiero dar lo mejor de mí en este proyecto.</div>
+        <div class="burbuja ella">Yo también estoy emocionada por el proyecto 😁</div>
+        <div class="burbuja ella">Si nos ponemos como nombre: 404 Team not found? ¿O Team.exe?</div>
+      </div>
+      <p class="narra">Un minuto antes del mediodía le escribí por primera vez. Ella ya estaba pensando en el nombre del equipo.</p>
+    </div>
+
+    <!-- ===== CAPÍTULO 3: los streams ===== -->
+    <div class="vineta sin-borde"><h2 class="cap">Capítulo 3: Nuestros streams</h2></div>
+
+    <div class="vineta marco">
+      <span class="fecha">La primera llamada</span>
+      <svg class="escena" viewBox="0 0 400 210" role="img" aria-label="Una videollamada a punto de empezar: el que llama está nervioso y el otro lado todavía no se conectó">
+        <defs><pattern id="medio3" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#2f347f"/><circle cx="6" cy="6" r="1.5" fill="#2f347f"/></pattern></defs>
+        <rect width="400" height="210" fill="#0e1230"/><rect width="400" height="210" fill="url(#medio3)" opacity=".6"/>
+        <rect x="70" y="26" width="260" height="150" rx="8" fill="#161b4a" stroke="#111" stroke-width="4.5"/>
+        <rect x="82" y="38" width="112" height="100" rx="5" fill="#243071" stroke="#111" stroke-width="3.5"/>
+        <rect x="206" y="38" width="112" height="100" rx="5" fill="#1c2459" stroke="#111" stroke-width="3.5"/>
+        <circle cx="138" cy="82" r="17" fill="#f2c9a0" stroke="#111" stroke-width="3.5"/>
+        <path d="M110 138 Q112 108 138 108 Q164 108 166 138Z" fill="#7b4bd1" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M121 76 Q126 64 138 66 Q152 66 156 78 Q146 72 121 76Z" fill="#3a2418" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M160 62 q4 8 0 12 q-4-4 0-12Z" fill="#9ed8ff" stroke="#111" stroke-width="2"/>
+        <circle cx="244" cy="92" r="5" fill="#ffd36b" class="pulso"/><circle cx="262" cy="92" r="5" fill="#ffd36b" class="pulso" style="animation-delay:.3s"/><circle cx="280" cy="92" r="5" fill="#ffd36b" class="pulso" style="animation-delay:.6s"/>
+        <rect x="125" y="140" width="150" height="26" rx="13" fill="#e8385f" stroke="#111" stroke-width="3.5"/>
+        <text x="200" y="158" text-anchor="middle" font-size="13" font-family="Bangers,Impact,sans-serif" fill="#fff" letter-spacing="2">UNIRSE A LA LLAMADA</text>
+        <path d="M30 190 H370" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <text x="334" y="40" text-anchor="middle" font-size="26" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5">¡GLUP!</text>
+      </svg>
+      <p class="narra">Armamos el Notion y te pregunté si podías conectarte para ver cómo íbamos a hacer. Estaba nervioso antes de iniciar la llamada.</p>
+      <p class="narra">Íbamos a hablar del proyecto… pero algo pasó: me sentí muy cómodo, como si ya nos conociéramos.</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">De reuniones a streams</span>
+      <svg class="escena" viewBox="0 0 400 220" role="img" aria-label="Dos relojes: antes, a las 00:00 él se dormía; contigo, a las 4 de la mañana todavía sin sueño">
+        <rect width="400" height="220" fill="#0e1230"/><rect width="400" height="220" fill="url(#medio3)" opacity=".6"/>
+        <circle cx="105" cy="96" r="54" fill="#fff" stroke="#111" stroke-width="5"/><path d="M105 96L105.0 70.0M105 96L105.0 58.0" stroke="#111" stroke-width="4.5" stroke-linecap="round"/><circle cx="105" cy="96" r="4" fill="#111"/>
+        <circle cx="295" cy="96" r="54" fill="#fff" stroke="#111" stroke-width="5"/><path d="M295 96L317.5 109.0M295 96L295.0 58.0" stroke="#111" stroke-width="4.5" stroke-linecap="round"/><circle cx="295" cy="96" r="4" fill="#e8385f"/>
+        <text x="62" y="40" font-size="20" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4" paint-order="stroke">zZz</text>
+        <text x="105" y="184" text-anchor="middle" font-size="15" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5">ANTES: 00:00</text>
+        <text x="295" y="184" text-anchor="middle" font-size="15" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5">CONTIGO: 4 A. M.</text>
+        <path d="M200 90 L224 96 L200 102" fill="none" stroke="#ffd36b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(360 30) scale(1)" fill="#ffd36b" stroke="#111" stroke-width="2"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(228 30) scale(.7)" fill="#ffd36b" stroke="#111" stroke-width="2"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(372 150) scale(.7)" fill="#ffd36b" stroke="#111" stroke-width="2"/>
+      </svg>
+      <p class="narra">Las reuniones se volvieron streams. Primero la parte técnica, revisar… y después cosas que no tenían nada que ver, pero que no sé por qué me encantaban.</p>
+      <p class="narra">El tiempo pasaba volando: miraba y eran las 4 a. m. Y yo nunca quería cortar la llamada.</p>
+      <p class="narra">Antes de conocerte, yo me dormía como mucho a las 00:00. Con vos no tenía sueño.</p>
+    </div>
+
+    <div class="vineta marco ventana">
+      <b>[Récord del sistema]</b>
+      <p>Stream más largo: hasta las 5 a. m. Nadie quería cortar. 😴❌</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">En un stream · los signos</span>
+      <div class="chat">
+        <div class="burbuja ella">¿Y si le preguntamos a la IA si Acuario y Piscis son compatibles?</div>
+        <p class="sfx">… la IA piensa …</p>
+        <div class="burbuja yo">Dice que no 😅</div>
+        <div class="burbuja ella">Ahora ya no creo en los signos, jaja</div>
+        <p class="sfx">… y los dos nos reímos …</p>
+      </div>
+      <p class="narra">Veredicto de la IA: incompatibles. Ayé: «ya no creo en los signos». Veredicto del destino: Seguimos hasta el final .</p>
+    </div>
+
+    <!-- ===== CAPÍTULO 4: pequeñas coincidencias ===== -->
+    <div class="vineta sin-borde"><h2 class="cap">Capítulo 4: Pequeñas coincidencias</h2></div>
+
+    <div class="vineta marco">
+      <span class="fecha">La mafia de los churros</span>
+      <svg class="escena" viewBox="0 0 400 230" role="img" aria-label="Carteles de churros por todos lados y un muñeco de churro sonriendo">
+        <defs><pattern id="medio4" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#2f347f"/><circle cx="6" cy="6" r="1.5" fill="#2f347f"/></pattern></defs>
+        <rect width="400" height="230" fill="#0e1230"/><rect width="400" height="230" fill="url(#medio4)" opacity=".6"/>
+        <path d="M64 74V200" stroke="#111" stroke-width="6"/><rect x="18" y="34" width="100" height="44" rx="4" fill="#e8385f" stroke="#111" stroke-width="4"/>
+        <text x="68" y="64" text-anchor="middle" font-size="18" font-family="Bangers,Impact,sans-serif" fill="#fff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 68 64)">CHURROS</text>
+        <g transform="rotate(6 330 70)"><path d="M300 82V196M360 82V196" stroke="#111" stroke-width="6"/><rect x="268" y="30" width="116" height="54" rx="4" fill="#ffd36b" stroke="#111" stroke-width="4"/><text x="326" y="66" text-anchor="middle" font-size="19" font-family="Bangers,Impact,sans-serif" fill="#111" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 326 66)">CHURROS</text></g>
+        <rect x="160" y="62" width="80" height="128" rx="34" fill="#e9a65b" stroke="#111" stroke-width="4.5"/>
+        <path d="M182 74V178M200 70V182M218 74V178" stroke="#c47d33" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="184" cy="108" r="7" fill="#111"/><circle cx="216" cy="108" r="7" fill="#111"/><circle cx="186" cy="105" r="2.6" fill="#fff"/><circle cx="218" cy="105" r="2.6" fill="#fff"/>
+        <ellipse cx="170" cy="126" rx="8" ry="5" fill="#ff7d9b" opacity=".7"/><ellipse cx="230" cy="126" rx="8" ry="5" fill="#ff7d9b" opacity=".7"/>
+        <path d="M188 128 Q200 142 212 128" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M160 140 L132 122M240 140 L268 122" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="120" r="7" fill="#e9a65b" stroke="#111" stroke-width="3.5"/><circle cx="270" cy="120" r="7" fill="#e9a65b" stroke="#111" stroke-width="3.5"/>
+        <path d="M184 190V208M216 190V208" stroke="#111" stroke-width="5" stroke-linecap="round"/><ellipse cx="178" cy="210" rx="12" ry="6" fill="#e8385f" stroke="#111" stroke-width="3.5"/><ellipse cx="222" cy="210" rx="12" ry="6" fill="#e8385f" stroke="#111" stroke-width="3.5"/>
+        <g fill="#fff" opacity=".9"><circle cx="174" cy="86" r="2"/><circle cx="226" cy="92" r="2"/><circle cx="196" cy="160" r="2"/><circle cx="208" cy="172" r="2"/></g>
+        <text x="200" y="28" text-anchor="middle" font-size="24" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(-3 200 28)">¡OTRO CHURRO!</text>
+      </svg>
+      <div class="chat">
+        <div class="burbuja yo">¡Me apareció OTRO cartel de churros! 😅</div>
+        <div class="burbuja ella">No va a parar hasta que compres</div>
+        <div class="burbuja ella">Es la mafia de los churros</div>
+      </div>
+      <p class="narra">Hablamos de churros (y yo todavía no probé ninguno, jaja)… y desde ese día me aparecían en todos lados: carteles, un cartelote y hasta un muñeco de churro. Cada vez que se lo contaba, ella decía: el destino… y la mafia de los churros.</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">Música japonesa</span>
+      <svg class="escena" viewBox="0 0 400 220" role="img" aria-label="Una persona durmiendo con auriculares bajo la luna, con un torii rojo y notas musicales">
+        <rect width="400" height="220" fill="#0e1230"/><rect width="400" height="220" fill="url(#medio4)" opacity=".6"/>
+        <circle cx="318" cy="64" r="36" fill="#fff3c4" stroke="#111" stroke-width="4"/><circle cx="306" cy="56" r="6" fill="#f2e0a0" stroke="#111" stroke-width="2"/><circle cx="330" cy="76" r="4" fill="#f2e0a0" stroke="#111" stroke-width="2"/>
+        <rect x="52" y="74" width="12" height="112" fill="#e8385f" stroke="#111" stroke-width="3.5"/><rect x="136" y="74" width="12" height="112" fill="#e8385f" stroke="#111" stroke-width="3.5"/>
+        <path d="M34 76 Q100 56 166 76 L166 90 L34 90Z" fill="#e8385f" stroke="#111" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="106" width="104" height="10" fill="#e8385f" stroke="#111" stroke-width="3.5"/>
+        <rect y="186" width="400" height="34" fill="#0b0e26" stroke="#111" stroke-width="4"/>
+        <ellipse cx="250" cy="176" rx="52" ry="16" fill="#fff6f2" stroke="#111" stroke-width="4"/>
+        <circle cx="250" cy="150" r="22" fill="#f2c9a0" stroke="#111" stroke-width="4"/>
+        <path d="M228 146 Q232 122 252 126 Q272 124 272 146 Q260 134 228 146Z" fill="#3a2418" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M238 154 q5 5 10 0M254 154 q5 5 10 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M246 164 q4 3 8 0" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M226 150 Q226 118 250 118 Q274 118 274 150" fill="none" stroke="#111" stroke-width="5"/><rect x="220" y="144" width="12" height="20" rx="5" fill="#ff7d9b" stroke="#111" stroke-width="3.5"/><rect x="268" y="144" width="12" height="20" rx="5" fill="#ff7d9b" stroke="#111" stroke-width="3.5"/>
+        <g font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4" paint-order="stroke"><text x="196" y="116" font-size="30">♪</text><text x="300" y="130" font-size="34">♫</text><text x="170" y="150" font-size="22">♪</text></g>
+        <text x="300" y="176" text-anchor="middle" font-size="28" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(-6 300 176)">zZz</text>
+      </svg>
+      <p class="narra">Yo no conocía la música japonesa. Un día quería dormir y ella me pasó una de las suyas. Iba a hacer una siesta de media hora… y me dormí de golpe.</p>
+      <p class="narra">Le dije: ¡qué músicas tan relajantes! Las conocí gracias a ella.</p>
+    </div>
+
+    <div class="vineta marco ventana">
+      <b>[Resultado de la siesta]</b>
+      <p>Siesta planificada: 30 minutos. Siesta real: de las 16 a las 20, completita. 😴🎵</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">Aierenn, Iguan e Ivaru</span>
+      <svg class="escena" viewBox="0 0 400 230" role="img" aria-label="Ayelen escrito en japonés suena como Aierenn, y Iván se transforma en una iguana: Iguan o Ivaru">
+        <rect width="400" height="230" fill="#0e1230"/><rect width="400" height="230" fill="url(#medio4)" opacity=".6"/>
+        <rect x="14" y="26" width="176" height="170" rx="8" fill="#161b4a" stroke="#111" stroke-width="4"/>
+        <rect x="210" y="26" width="176" height="170" rx="8" fill="#161b4a" stroke="#111" stroke-width="4"/>
+        <text x="102" y="56" text-anchor="middle" font-size="18" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 102 56)">AYELEN</text>
+        <text x="102" y="108" text-anchor="middle" font-size="32" fill="#fff" stroke="#111" stroke-width="4" paint-order="stroke" font-family="'Noto Serif JP',serif">アイレン</text>
+        <path d="M102 120 V134 M95 128 L102 136 L109 128" fill="none" stroke="#ffd36b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="102" y="172" text-anchor="middle" font-size="30" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 102 172)">AIERENN</text>
+        <path d="M24 90 Q40 82 54 90 T80 90 M28 142 Q44 134 58 142 T84 142" fill="none" stroke="#9ec3ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <text x="298" y="56" text-anchor="middle" font-size="18" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 298 56)">IVÁN</text>
+        <path d="M232 128 Q212 140 222 156" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/><path d="M232 128 Q212 140 222 156" fill="none" stroke="#5fbf6a" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="290" cy="116" rx="58" ry="22" fill="#5fbf6a" stroke="#111" stroke-width="4"/>
+        <path d="M250 98 l5-12 5 12M266 94 l5-12 5 12M282 92 l5-12 5 12M298 92 l5-12 5 12M314 94 l5-12 5 12" fill="#4aa557" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="350" cy="112" rx="24" ry="17" fill="#5fbf6a" stroke="#111" stroke-width="4"/>
+        <circle cx="358" cy="106" r="5.5" fill="#111"/><circle cx="360" cy="104" r="2" fill="#fff"/><path d="M350 120 q8 5 16 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        <path d="M262 134 l-6 14M312 134 l6 14" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <text x="298" y="172" text-anchor="middle" font-size="24" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 298 172)">IGUAN · IVARU</text>
+      </svg>
+      <p class="narra">En un stream hablamos de Japón y de su música, y le dije: ¿y si vemos cómo se escriben Ayelen e Iván en japonés? Al cambiar la pronunciación, a ella le sonaba «Aierenn». Desde ese momento te digo así (a mi mente se le venía el aire, jaja).</p>
+      <p class="narra">Y yo quedé como Iguan… o Ivaru. Desde ahí me quedé con que soy una iguana.</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">Coincidimos hasta en esto</span>
+      <svg class="escena" viewBox="0 0 400 200" role="img" aria-label="Dos novelas en proceso: la de él y la de ella, unidas por un hilo dorado">
+        <rect width="400" height="200" fill="#0e1230"/><rect width="400" height="200" fill="url(#medio4)" opacity=".6"/>
+        <path d="M24 62 L104 72 L104 160 L24 150Z M104 72 L184 62 L184 150 L104 160Z" fill="#fff6f2" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 88H94M36 104H94M36 120H94M36 136H80M114 88H172M114 104H172M114 120H172M114 136H158" stroke="#b9b2c8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M216 62 L296 72 L296 160 L216 150Z M296 72 L376 62 L376 150 L296 160Z" fill="#fff6f2" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M236 82V138M250 82V140M264 82V142M278 82V138M312 84V140M326 84V142M340 84V140M354 82V136" stroke="#b9b2c8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M184 54 C 200 10, 216 10, 232 54" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/><path d="M184 54 C 200 10, 216 10, 232 54" fill="none" stroke="#ffd36b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+        <path d="M200 30 c0-9 11-9 11 0 c0-9 11-9 11 0 c0 9-11 15-11 15 s-11-6-11-15z" transform="translate(-5 -12)" fill="#ff7d9b" stroke="#111" stroke-width="2.5"/>
+        <text x="104" y="186" text-anchor="middle" font-size="18" font-family="Bangers,Impact,sans-serif" fill="#9ec3ff" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 104 186)">MI NOVELA</text><text x="296" y="186" text-anchor="middle" font-size="18" font-family="Bangers,Impact,sans-serif" fill="#ff9db1" stroke="#111" stroke-width="4.5" paint-order="stroke" letter-spacing="1.5" transform="rotate(0 296 186)">SU NOVELA</text>
+      </svg>
+      <p class="narra">Cuando estoy triste, me pongo a escribir. Este año empecé una novela. Se lo conté en un stream y ella también estaba en proceso de escribir su novela japonesa. Hasta en eso coincidimos, jaja.</p>
+    </div>
+
+    <div class="vineta marco">
+      <span class="fecha">2 de diciembre · telepatía</span>
+      <div class="chat">
+        <div class="burbuja ella">El lado positivo que yo encuentro es lo que aprendí y conocerte a vos.</div>
+        <div class="burbuja yo">No te lo puedo creer, te juro que iba a poner exactamente lo mismo: que me terminé llevando lo más importante, que fue conocerte a vos.</div>
+      </div>
+      <p class="narra">Escribimos casi lo mismo, casi a la vez. Eso ya no era probabilidad: el destino (como siempre decias).</p>
+    </div>
+
+    <div class="vineta marco ventana">
+      <b>[2 de diciembre · lealtad confirmada]</b>
+      <p>Los resultados no fueron los que esperábamos. Aun así, ella siguió hasta el final: siempre estuvo ahí y no me dejó solo. Eso lo aprecio con todo mi corazón. 💛</p>
+    </div>
+
+    <!-- Tu dibujo: se muestra solo si el archivo existe (ver DIBUJO en el script) -->
+    <div class="vineta marco oculto" id="vineta-dibujo">
+      <img id="img-dibujo" alt="Un dibujo para Ayé" class="escena">
+      <p class="narra" id="leyenda-dibujo"></p>
+    </div>
+
+    <div class="vineta marco ventana">
+      <b>[Nueva Constelación Desbloqueada: "El Hada de los Sueños"]</b>
+      <p>Efecto pasivo activado: Calma absoluta e impulso infinito. Para leer el capítulo final de esta novela, debes desbloquear los 3 recuerdos ocultos.</p>
+    </div>
+
+    <div class="vineta sin-borde"><button class="boton" id="a-llaves">Buscar los 3 recuerdos 🔑</button></div>
+  </section>
+
+  <!-- ========== ETAPA 2 ========== -->
+  <section id="llaves" class="oculto">
+    <div class="jp" lang="ja">思い出の鍵</div>
+    <h2>Las 3 llaves de nuestros recuerdos</h2>
+    <p class="bajada">Cada palabra abre un pedacito de nosotros.</p>
+    <div id="lista-llaves"></div>
+    <p class="progreso" id="progreso" aria-live="polite">0 de 3 llaves abiertas</p>
+    <button class="boton oculto" id="ir-carta">Abrir la carta final 💌</button>
+  </section>
+
+  <!-- ========== ETAPA 3 ========== -->
+  <section id="carta" class="oculto">
+    <div class="jp" lang="ja">最終回</div>
+    <h2>El capítulo final</h2>
+    <p class="bajada">Leelo despacito. Es para vos.</p>
+    <div class="ayudas-carta">
+      <button class="boton secundario chico oculto" id="voz" type="button">🎙️ Escuchar esta carta con mi voz</button>
+      <button class="boton secundario chico" id="saltar" type="button">Mostrar todo de una vez</button>
+    </div>
+    <article class="papel vidrio">
+      <p class="saludo">Querida Ayé:</p>
+      <p>Hace días que quiero escribirte esto, y ahora que lo hago me tiembla un poco el pulso. Pero prefiero que lo leas con calma, porque es de lo más sincero que tengo para decirte.</p>
+      <p>Cuando empezó este año, pedí un solo deseo en silencio: encontrar calma para mi mente y un impulso para no caer, y también ganas de crear, de mejorar y de motivarme. No sabía cómo iba a llegar esa respuesta. Jamás imaginé que estaba esperando en el otro extremo del mapa, a 3.220 kilómetros, escondida detrás de una probabilidad de 1 en 1.500, entre miles de personas, comisiones distintas y caminos que no debían cruzarse.</p>
+      <p>Yo entré al curso de Samsung para aprender sobre inteligencia artificial, y la primera vez que hablamos solo pensaba en el proyecto. Me acuerdo de una de nuestras primeras llamadas, cuando te pregunté de dónde eras. Yo creía que de Salta o de por ahí cerca, y cuando me dijiste Río Grande, en Tierra del Fuego, no lo podía creer. Estabas tan lejos… y sin embargo nunca te sentí lejos. Fue como si ya te conociera de antes, y de ahí nacieron nuestros streams.</p>
+      <p>Cuando hablábamos, el tiempo volaba y la noche se alargaba, y yo no quería cortar nunca. Yo, que antes me dormía temprano (hasta te lo llegué a contar), con vos no tenía ni sueño ni cansancio. Solo ganas de quedarme un rato más. Me escuchabas de verdad, y con vos me sentía en casa.</p>
+      <p>Llegaste sin hacer ruido, como llegan las cosas verdaderas. Yo llevaba cuatro meses atrapado en el insomnio y, con unas pocas palabras tuyas y el consejo del té de manzanilla, arreglaste ese bug y me devolviste la paz. Desde esa noche sos mi hada de los sueños, la voz tranquila que calma cualquier tormenta con solo hablar.</p>
+      <p>Me acuerdo de cuando me dijiste que lo importante no era ganar, sino disfrutar cada momento, y tuviste toda la razón. Disfruté cada instante a tu lado, tanto cuando todo salía bien como cuando aparecían los problemas y les buscábamos la solución juntos. Con vos hasta los problemas pesaban menos.</p>
+      <p>Un día se me ocurrió crear un canal y subir un video, a ver qué tal. Lo hicimos sin saber cómo iba a salir, y salió mejor de lo que esperábamos. Conectamos tanto que se notó en cada palabra, y ese video me mostró algo muy lindo: que juntos podemos soñar y lograr.</p>
+      <p>Me acuerdo también de aquel stream en el que me preguntaste si nuestros signos eran compatibles. Le preguntamos a Gemini y nos tiró que no. Vos dijiste que ya no creías en los signos, y nos reímos un montón. Pero yo creo que Gemini no sabía nada: yo soy el pescadito que encontró el acuario más cómodo. Y mirá hasta dónde llegamos.</p>
+      <p>Me acuerdo de todas las veces que hablamos de cocina y de recetas. Yo soy pésimo para lo dulce, pero todavía tengo grabadas las fotos de tu rosca de Pascua llena de cerezas (soy el fan número uno de las cerezas, jaja): se veía tan perfecta que casi podía sentir el aroma a través de la pantalla. Eso no lo hace cualquiera, hace falta tener un don, y vos lo tenés en las manos y en el corazón. Ojalá algún día tenga la suerte de estar cerca cuando te pongas a crear alguna de tus obras maestras.</p>
+      <p>Guardo cada escena como si fuera un capítulo que no quiero que termine nunca: nuestras madrugadas hablando hasta las cinco de la mañana, tu música japonesa cuidando mi descanso, la leyenda del Calafate que dice que el corazón siempre vuelve a donde es feliz, nuestras partidas eternas de Pasapalabra, la telepatía de pensar lo mismo y de comprar las mismas golosinas el mismo día, y hasta nuestro propio idioma, el Salsan. Cada uno de esos momentos es un pedacito nuestro que quiero guardar para no olvidar nunca.</p>
+      <p>Me enamoré de vos sin planearlo. Me enamoré de tu voz, que me abraza aunque estés lejos; de tu risa, que me ilumina hasta las noches más largas; de tu forma tan pura de estar presente, y de la persona increíble que sos: estudiosa, trabajadora, empática, leal y luminosa, incluso cuando las cosas no salen como esperábamos. Estuviste hasta el final conmigo y no me dejaste solo. Sos la calma que pedí al empezar el año, y el impulso que hoy me hace querer construirlo todo, hasta lo imposible.</p>
+      <p>Una vez me enseñaron que nada es imposible, solo difícil, y eso nunca se me borró. Por eso, cuando te dije que siempre me gustaron las cosas difíciles, lo decía en serio: eso me motiva. Y con vos, cada desafío se siente más lindo.</p>
+      <p class="pregunta">Hoy ya no quiero guardarme esto detrás de una pantalla. Por eso te lo escribo así, con todo lo que siento y con el corazón en la mano, y te pregunto: ¿vos también sentís algo parecido por mí?</p>
+      <p class="firma">Con todo mi cariño,<br>Iván</p>
+    </article>
+
+    <!-- ========== ETAPA 4 ========== -->
+    <div id="cierre">
+      <p class="bajada" style="margin-bottom:0">Quieres escribir las siguiente temporada ?</p>
+      <div class="acciones">
+        <button class="boton secundario decision" id="temporada">Acepto · Escribir la siguiente temporada</button>
+        <button class="boton secundario decision" id="distinto">No Acepto . Fue muy lindo pero no lo pense asi</button>
+        <button class="boton secundario" id="bajar-ivan">Guardar la carta de Iván</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="escribir" class="oculto">
+    <div class="jp" lang="ja">次の章</div>
+    <h2 id="titulo-escribir">La siguiente temporada</h2>
+    <p class="bajada" id="bajada-escribir"></p>
+    <div class="nota-ivan fr" id="nota-ivan">
+      <p>Ahorita estoy muy nervioso, jaja. Capaz ya tiré mi celu por la ventana cuando te envié esto, jaja. Y estoy con esta sensación tan linda, jaja.</p>
+      <span>— Iván 💛</span>
+    </div>
+    <div class="cobayo-wrap">
+      <p class="globo">¡Acepto! esto es para ti 🌹</p>
+      <svg class="cobayo" viewBox="0 0 240 270" role="img" aria-label="Un cobayo muy tierno sosteniendo una rosa">
+        <ellipse cx="120" cy="257" rx="64" ry="8" fill="#000" opacity=".22"/>
+        <ellipse cx="120" cy="188" rx="74" ry="64" fill="#f7b9bf" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="120" cy="202" rx="42" ry="38" fill="#fff6f2"/>
+        <ellipse cx="90" cy="248" rx="17" ry="9" fill="#fff6f2" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="150" cy="248" rx="17" ry="9" fill="#fff6f2" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="68" cy="86" rx="16" ry="20" transform="rotate(-22 68 86)" fill="#f7b9bf" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="69" cy="88" rx="8" ry="12" transform="rotate(-22 69 88)" fill="#ffd0d8"/>
+        <ellipse cx="172" cy="86" rx="16" ry="20" transform="rotate(22 172 86)" fill="#f7b9bf" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="171" cy="88" rx="8" ry="12" transform="rotate(22 171 88)" fill="#ffd0d8"/>
+        <ellipse cx="120" cy="120" rx="78" ry="64" fill="#f7b9bf" stroke="#a65a6b" stroke-width="3"/>
+        <path d="M120 62 C 96 80, 92 118, 98 144 C 104 164, 136 164, 142 144 C 148 118, 144 80, 120 62Z" fill="#fff6f2"/>
+        <path d="M108 60 Q114 40 122 56 Q128 42 134 60" fill="none" stroke="#a65a6b" stroke-width="3" stroke-linecap="round"/>
+        <g><circle cx="62.0" cy="59.5" r="5" fill="#fff" stroke="#a65a6b" stroke-width="1.5"/><circle cx="68.2" cy="64.0" r="5" fill="#fff" stroke="#a65a6b" stroke-width="1.5"/><circle cx="65.9" cy="71.2" r="5" fill="#fff" stroke="#a65a6b" stroke-width="1.5"/><circle cx="58.1" cy="71.2" r="5" fill="#fff" stroke="#a65a6b" stroke-width="1.5"/><circle cx="55.8" cy="64.0" r="5" fill="#fff" stroke="#a65a6b" stroke-width="1.5"/><circle cx="62" cy="66" r="4" fill="#ffd36b" stroke="#a65a6b" stroke-width="1.3"/></g>
+        <ellipse cx="88" cy="118" rx="14" ry="17" fill="#2a1520"/><ellipse cx="152" cy="118" rx="14" ry="17" fill="#2a1520"/>
+        <circle cx="93" cy="110" r="6" fill="#fff"/><circle cx="157" cy="110" r="6" fill="#fff"/>
+        <circle cx="82" cy="125" r="3" fill="#fff"/><circle cx="146" cy="125" r="3" fill="#fff"/>
+        <ellipse cx="62" cy="142" rx="15" ry="8.5" fill="#ff7d9b" opacity=".65"/><ellipse cx="178" cy="142" rx="15" ry="8.5" fill="#ff7d9b" opacity=".65"/>
+        <ellipse cx="120" cy="138" rx="6" ry="4.2" fill="#e8647e"/>
+        <path d="M120 142 Q116 151 109 146 M120 142 Q124 151 131 146" fill="none" stroke="#a65a6b" stroke-width="2.6" stroke-linecap="round"/>
+        <g stroke="#a65a6b" stroke-width="1.6" stroke-linecap="round" opacity=".6"><path d="M50 134 L28 129M50 141 L28 145M190 134 L212 129M190 141 L212 145"/></g>
+        <ellipse cx="92" cy="204" rx="15" ry="11" fill="#fff6f2" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="148" cy="204" rx="15" ry="11" fill="#fff6f2" stroke="#a65a6b" stroke-width="3"/>
+        <ellipse cx="105" cy="194" rx="12" ry="6.5" transform="rotate(-35 105 194)" fill="#4fae7a" stroke="#256b46" stroke-width="2.4"/>
+        <ellipse cx="135" cy="194" rx="12" ry="6.5" transform="rotate(35 135 194)" fill="#4fae7a" stroke="#256b46" stroke-width="2.4"/>
+        <circle cx="120" cy="205" r="17" fill="#e23a5c" stroke="#8f1a35" stroke-width="3"/>
+        <path d="M120 205 m-3 0 a3 3 0 1 1 6 0 a8 8 0 1 1 -14 -2 a12 12 0 1 1 22 4" fill="none" stroke="#8f1a35" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="corazon-flota" d="M28 64 c0-9 14-9 14 0 c0-9 14-9 14 0 c0 10-14 18-14 18 s-14-8-14-18z" transform="translate(150 -2) scale(.6)" fill="#ff7d9b"/>
+        <path class="corazon-flota" d="M28 64 c0-9 14-9 14 0 c0-9 14-9 14 0 c0 10-14 18-14 18 s-14-8-14-18z" transform="translate(-14 28) scale(.5)" fill="#ff9db1"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(214 62) scale(.9)" fill="#ffd36b"/>
+        <path d="M0-9L2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6Z" transform="translate(24 108) scale(.6)" fill="#ffd36b"/>
+      </svg>
+    </div>
+    <!-- Después de aceptar: dos caminos -->
+    <div class="acciones" id="elegir-final">
+      <button class="boton secundario decision" id="quiero-decir" type="button">También quiero decirte lo que siento ✍️</button>
+      <button class="boton secundario decision" id="finalizar" type="button">Finalizar 🌸</button>
+    </div>
+
+    <div id="zona-escribir" class="oculto">
+    <div class="editor vidrio">
+      <div class="opciones">
+        <label>Pluma<select id="op-pluma"></select></label>
+        <label>Tipografía<select id="op-letra"></select></label>
+        <label>Color de tinta<select id="op-tinta"></select></label>
+        <label>Papel<select id="op-papel"></select></label>
+        <label>Tamaño<select id="op-tamano"></select></label>
+        <label>Sello<select id="op-sello"></select></label>
+      </div>
+      <textarea id="hoja" maxlength="3000" aria-label="Tu carta" placeholder="Querido Iván…"></textarea>
+    </div>
+    <div class="acciones">
+      <button class="boton" id="enviar">Enviar mi carta</button>
+      <button class="boton secundario" id="bajar-mia">Descargar mi carta</button>
+      <button class="boton secundario" id="bajar-ivan2">Descargar la carta de Iván</button>
+      <p id="estado" aria-live="polite"></p>
+    </div>
+    </div>
+
+    <div id="despedida" class="oculto fr">
+      <h2 class="cap">Gracias, Aierenn 🌸</h2>
+      <p class="bajada" style="max-width:420px;margin:0 auto 22px">Gracias por haber leído hasta el final. Todo esto lo escribí con el corazón. Que tengas una noche muy linda. 💛</p>
+      <div class="acciones"><button class="boton secundario decision" id="bajar-ivan3" type="button">Guardar la carta de Iván</button></div>
+    </div>
+  </section>
+  <section id="fin" class="oculto">
+    <div class="jp" lang="ja">終わり</div>
+    <h2>Fin del capítulo</h2>
+    <p class="bajada" style="max-width:420px;margin:0 auto">Gracias por haber llegado hasta acá, Ayé. Esta historia termina en este capítulo, y está todo mas que bien. Gracias 🌙</p>
+  </section>
+  <footer></footer>
+</main>
+
+<!-- ========== REPRODUCTOR ========== -->
+<div id="holo" class="oculto" role="status"><div><div class="num">100%</div><p>Sincronización al 100%: Bienvenida a nuestro capítulo, Ayé ✨</p></div></div>
+<div id="reproductor" class="vidrio oculto">
+  <div class="rep-fila">
+    <button class="control" id="play" aria-label="Reproducir"></button>
+    <span id="titulo-pista"></span>
+    <button class="control" id="siguiente" aria-label="Siguiente canción">
+      <svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM17 5h3v14h-3z"/></svg>
+    </button>
+  </div>
+  <input type="range" id="volumen" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen">
+</div>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN: esto es lo único que necesitás tocar
+   ===================================================================== */
+
+/* 🎵 RUTAS DE LOS MP3 (una para inicio y llaves, otra para la carta)
+   Poné los archivos en la MISMA carpeta que este index.html.
+   Si los guardás en una subcarpeta, escribí por ejemplo "musica/ost-kdrama.mp3". */
+const PLAYLIST = [
+  { archivo: "落 - 玄子.mp3", titulo: "Melodía para dormir - Tu paz" },  // 0: inicio y llaves
+  { archivo: "Day & Night - Jung Seung Hwan.mp3", titulo: "kdrama - OST" },       // 1: la carta
+  { archivo: "[Background Music] Thrill - Suspense Mystery Piano 🌧️  Dark & Sad No Copyright Music - Oak Studios.mp3", titulo: "Escenario oculto" },               // 2: Etapa 0 (música de intriga)
+  { archivo: "繁華夢 (電視劇《扶搖》插曲) - Yellow Zero.mp3", titulo: "繁華夢 - Yellow Zero" }   // 3: cuando ella acepta (siguiente temporada)
+];
+
+/* 🔔 AVISOS (automáticos; la pantalla de inicio lo informa)
+   Instalá la app "ntfy" en tu celular y suscribite a este mismo nombre.
+   Si lo dejás vacío, no se muestra la casilla ni se envía nada. */
+const CANAL_AVISOS = "aierenn-73c7034cebcb2130";
+
+/* 🖼️ TU DIBUJO PARA AYÉ
+   Guardá la imagen en la MISMA carpeta que index.html y poné acá su nombre (png, jpg o webp).
+   Aparece como una viñeta del prólogo. Si el archivo no existe, la viñeta no se muestra. */
+const DIBUJO = { archivo: "aierenn.jpeg", texto: "Nunca lo olvide ✏️" };
+
+/* ⏱️ RITMO DE LA CARTA (en milisegundos)
+   Cada frase espera: PAUSA_BASE + MS_POR_LETRA × (largo de la frase) antes de que aparezca la siguiente.
+   Frases cortas = poco tiempo, frases largas = más tiempo. Subí los números para ir más despacio. */
+const PAUSA_BASE = 900;
+const MS_POR_LETRA = 55;
+const PAUSA_PARRAFO = 1600;
+
+/* 🎙️ TU VOZ LEYENDO LA CARTA (opcional)
+   Grabate leyendo la carta, guardá el audio junto a index.html y poné acá su nombre.
+   Si el archivo no existe, el botón no aparece. */
+const VOZ_ARCHIVO = "voz-de-ivan.mp3";
+
+/* 🔑 LLAVES Y RECUERDOS */
+const LLAVES = [
+  {
+    clave: "manzanilla",
+    pista: "La infusión con la que me devolviste el descanso después de 4 meses sin dormir.",
+    titulo: "La primera charla 🌼",
+    texto: [
+      "Gracias por esa primera charla. Yo llevaba cuatro meses sin dormir y vos llegaste con unas palabras simples y un té de manzanilla.",
+      "Esa noche no solo volví a descansar: encontré a mi hada de los sueños.",
+      "Después te escribí: «Arreglaste un bug que tenía». Y era cierto."
+    ]
+  },
+  {
+    clave: "calafate",
+    pista: "El fruto patagónico que dice que siempre se vuelve a donde uno la pasa bien.",
+    titulo: "Del sur al norte 🫐",
+    texto: [
+      "La Patagonia, su calafate y nuestras madrugadas hablando hasta las 5 a. m., cuando el sueño podía esperar un ratito más.",
+      "El 9 de noviembre te escribí lo del calafate y vos me contestaste: «me voy a transformar en calafate como la abuelita» 🫐",
+      "Y un deseo que sigue pendiente: encontrarnos en Salta."
+    ]
+  },
+  {
+    clave: "salsan",
+    pista: "El idioma propio que inventamos mezclando nuestros apellidos.",
+    titulo: "Diccionario Salsan 📖",
+    texto: [
+      "Nuestras partidas de Pasapalabra, la telepatía con el regaliz ácido, los stickers con sonido y los quitupí cantando.",
+      "Y aquella vez que te escribí en Salsan y vos me contestaste: «Ipidipiopomapa Salsan 🤙».",
+      "Traducción oficial del Salsan: con vos, hasta lo más simple me hace reír."
+    ]
+  }
+];
+
+const ERRORES = [
+  "Casi, casi… probá otra vez, hadita ✨",
+  "Esa no es, pero me encanta que lo intentes 💛",
+  "Mmm… pensá en nuestras charlas y volvé a probar 🌙"
+];
+
+/* =====================================================================
+   REPRODUCTOR
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+const ICONO_PLAY  = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const ICONO_PAUSA = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+let pista = 0;
+
+function cargar(i){
+  pista = (i + PLAYLIST.length) % PLAYLIST.length;
+  audio.src = PLAYLIST[pista].archivo;
+  $("titulo-pista").textContent = PLAYLIST[pista].titulo;
+}
+function reproducir(){
+  audio.play().catch(() => pintarBoton());
+}
+function pintarBoton(){
+  $("play").innerHTML = audio.paused ? ICONO_PLAY : ICONO_PAUSA;
+  $("play").setAttribute("aria-label", audio.paused ? "Reproducir" : "Pausar");
+}
+$("play").onclick = () => {
+  if (!audio.paused) return audio.pause();
+  if (audio.error) cargar(pista);
+  reproducir();
+};
+$("siguiente").onclick = () => { cargar(pista + 1); reproducir(); };
+$("volumen").oninput = e => audio.volume = e.target.value;
+audio.onplay = audio.onpause = pintarBoton;
+audio.loop = true;   /* cada canción se repite hasta que cambia el momento */
+audio.onerror = () => {
+  $("titulo-pista").textContent = "Falta " + PLAYLIST[pista].archivo;
+  pintarBoton();
+};
+function sonar(i){ cargar(i); reproducir(); }
+audio.volume = 0.5;
+pintarBoton();
+
+/* =====================================================================
+   NAVEGACIÓN Y LLAVES
+   ===================================================================== */
+function mostrar(id){
+  $(id).classList.remove("oculto");
+  $(id).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Puerta: 4 toques. La música arranca con el primero */
+const AVISOS = [
+  ["🎧 ¡Preparate los auriculares!", "Te faltan 3 toques para desbloquear"],
+  ["🔊 Subí el volumen y ponete cómoda…", "Te faltan 2 toques para desbloquear"],
+  ["🌙 Buscá un lugarcito tranquilo, hadita", "Te falta uno más para desbloquear"],
+  ["✨ ¡Desbloqueado!", "♥"]
+];
+const ONOMAS = ["¡TOC!", "¡TAP!", "¡PUM!", "¡CLIC!"];
+function onoma(x, y, texto){
+  const o = document.createElement("span");
+  o.className = "onoma-tap"; o.textContent = texto;
+  o.style.left = x + "px"; o.style.top = y + "px";
+  o.style.setProperty("--giro", (Math.random() * 24 - 12) + "deg");
+  document.body.appendChild(o);
+  setTimeout(() => o.remove(), 1000);
+}
+let toques = 0;
+$("puerta").onclick = e => {
+  if (toques >= 4) return;
+  SFX.toque(toques);
+  onoma(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, ONOMAS[toques]);
+  $("mensaje-toque").textContent = AVISOS[toques][0];
+  $("sub-toque").textContent = AVISOS[toques][1];
+  document.querySelectorAll(".puntos i")[toques].classList.add("lleno");
+  toques++;
+  $("corazon").style.transform = `scale(${1 + toques * .15})`;
+  if (toques === 4){
+    llover(90);
+    setTimeout(() => {
+      $("puerta").classList.add("oculto");
+      $("inicio").classList.remove("oculto");
+      scrollTo(0, 0);
+    }, 1300);
+  }
+};
+
+$("comenzar").onclick = () => {
+  avisar("Ayé empezó la historia ✨");
+  SFX.pagina();
+  mostrar("prologo");
+};
+$("a-llaves").onclick = () => { SFX.pagina(); mostrar("llaves"); };
+
+/* 1.500 puntos: dos brillan y se unen */
+(function(){
+  let p = "";
+  for (let f = 0; f < 30; f++) for (let c = 0; c < 50; c++){
+    if ((c === 9 && f === 21) || (c === 40 && f === 6)) continue;
+    p += `<circle cx="${c * 8 + 4}" cy="${f * 8 + 4}" r="2.3" fill="#3a3f8f"/>`;
+  }
+  const A = [9 * 8 + 4, 21 * 8 + 4], B = [40 * 8 + 4, 6 * 8 + 4];
+  p += `<path d="M${A[0]} ${A[1]} C 120 20, 260 10, ${B[0]} ${B[1]}" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+        <path d="M${A[0]} ${A[1]} C 120 20, 260 10, ${B[0]} ${B[1]}" fill="none" stroke="#ffd36b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+        <circle class="pulso" cx="${A[0]}" cy="${A[1]}" r="8" fill="#9ec3ff" stroke="#111" stroke-width="3"/>
+        <circle class="pulso" cx="${B[0]}" cy="${B[1]}" r="8" fill="#ff9db1" stroke="#111" stroke-width="3"/>`;
+  $("grilla").innerHTML = p;
+})();
+
+/* Dibujo propio: solo se muestra si el archivo existe */
+const probarDibujo = new Image();
+probarDibujo.onload = () => {
+  $("img-dibujo").src = DIBUJO.archivo;
+  $("leyenda-dibujo").textContent = DIBUJO.texto;
+  $("vineta-dibujo").classList.remove("oculto");
+};
+probarDibujo.src = DIBUJO.archivo;
+
+/* Viñetas: aparecen suavemente al bajar */
+const obsViñetas = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("visible"); obsViñetas.unobserve(e.target); }
+}), { threshold: .2 });
+document.querySelectorAll(".vineta").forEach(v => obsViñetas.observe(v));
+
+/* Ignora mayúsculas, tildes y espacios */
+const limpiar = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "").toLowerCase();
+let abiertas = 0;
+
+LLAVES.forEach((llave, i) => {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "llave vidrio";
+  tarjeta.innerHTML = `
+    <div class="llave-cabeza"><span class="candado" aria-hidden="true">🔒</span><h3>Llave ${i + 1}</h3></div>
+    <p class="pista">${llave.pista}</p>
+    <form novalidate>
+      <div class="fila">
+        <input type="text" placeholder="Palabra clave" aria-label="Palabra clave de la llave ${i + 1}" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="boton" type="submit">Abrir</button>
+      </div>
+      <p class="aviso" aria-live="polite"></p>
+    </form>`;
+  $("lista-llaves").appendChild(tarjeta);
+
+  const form = tarjeta.querySelector("form");
+  const input = form.querySelector("input");
+  const aviso = form.querySelector(".aviso");
+  let intentos = 0;
+
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (limpiar(input.value) !== llave.clave){
+      aviso.textContent = input.value.trim() ? ERRORES[intentos++ % ERRORES.length] : "Escribí una palabrita primero 🌷";
+      SFX.error();
+      form.classList.remove("temblor");
+      void form.offsetWidth;           /* reinicia la animación */
+      form.classList.add("temblor");
+      return;
+    }
+    input.blur();
+    tarjeta.classList.add("abierta");
+    tarjeta.querySelector(".candado").textContent = "🔓";
+    tarjeta.querySelector("h3").textContent = llave.titulo;
+    const recuerdo = document.createElement("div");
+    recuerdo.className = "recuerdo";
+    recuerdo.innerHTML = llave.texto.map(t => `<p>${t}</p>`).join("");
+    form.replaceWith(recuerdo);
+    llover(35); SFX.llave();
+
+    abiertas++;
+    $("progreso").textContent = `${abiertas} de ${LLAVES.length} llaves abiertas`;
+    if (abiertas === LLAVES.length){
+      $("progreso").textContent = "Las 3 llaves están abiertas ✨";
+      $("ir-carta").classList.remove("oculto");
+    }
+  };
+});
+
+/* La carta aparece al tocar el botón, así antes puede leer el tercer recuerdo */
+$("ir-carta").onclick = () => {
+  $("ir-carta").classList.add("oculto");
+  sonar(1);
+  SFX.pagina();
+  mostrar("carta");
+  medirLectura();
+  revelarCarta();
+};
+
+/* La carta se "dice" frase por frase, con pausas, como si Iván se la leyera */
+let temporizadorCarta = null, cartaSaltada = false;
+function revelarCarta(){
+  const unidades = [];
+  document.querySelectorAll(".papel p").forEach(p => {
+    if (p.classList.contains("firma")){ p.classList.add("fr"); unidades.push({ el: p, largo: 14, fin: true, firma: true }); return; }
+    const protegido = p.textContent.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+    const frases = protegido.match(/[^.!?…]+[.!?…]+[»")]*\s*|[^.!?…]+$/g) || [protegido];
+    p.textContent = "";
+    frases.forEach((f, i) => {
+      const t = f.replace(/\u0001/g, ".").trim();
+      const span = document.createElement("span");
+      span.className = "fr"; span.textContent = t;
+      p.appendChild(span);
+      if (i < frases.length - 1) p.appendChild(document.createTextNode(" "));
+      unidades.push({ el: span, largo: t.length, fin: i === frases.length - 1, pregunta: p.classList.contains("pregunta") && i === frases.length - 1 });
+    });
+  });
+
+  let i = 0;
+  const terminar = () => {
+    $("saltar").classList.add("oculto");
+    setTimeout(() => $("cierre").classList.add("visible"), 1500);
+  };
+  const seguirVista = el => {
+    const fondo = el.getBoundingClientRect().bottom;
+    if (fondo > innerHeight - 150) scrollBy({ top: fondo - innerHeight + 220, behavior: "smooth" });
+  };
+  const siguiente = () => {
+    if (cartaSaltada) return;
+    if (i >= unidades.length) return terminar();
+    const u = unidades[i++];
+    u.el.classList.add("on");
+    seguirVista(u.el);
+    let espera = PAUSA_BASE + u.largo * MS_POR_LETRA + (u.fin ? PAUSA_PARRAFO : 0);
+    if (u.pregunta){
+      /* la pregunta: un latido y un silencio largo */
+      u.el.parentElement.classList.add("latido");
+      tono(62, .22, "sine", .22); tono(62, .22, "sine", .18, .28);
+      espera += 3500;
+    }
+    temporizadorCarta = setTimeout(siguiente, espera);
+  };
+  $("saltar").onclick = () => {
+    cartaSaltada = true; clearTimeout(temporizadorCarta);
+    unidades.forEach(u => u.el.classList.add("on"));
+    terminar();
+  };
+  temporizadorCarta = setTimeout(siguiente, 1200);
+}
+
+/* 🎙️ Tu voz (opcional): si existe el archivo, aparece el botón */
+const audioVoz = new Audio();
+audioVoz.preload = "metadata";
+audioVoz.onloadedmetadata = () => $("voz").classList.remove("oculto");
+audioVoz.src = VOZ_ARCHIVO;
+function volverMusica(){ audio.volume = $("volumen").value; $("voz").textContent = "🎙️ Escuchar esta carta con mi voz"; }
+$("voz").onclick = () => {
+  if (audioVoz.paused){ audio.volume = .12; audioVoz.play().catch(volverMusica); $("voz").textContent = "⏸ Pausar mi voz"; }
+  else audioVoz.pause();
+};
+audioVoz.onpause = audioVoz.onended = volverMusica;
+
+/* =====================================================================
+   SONIDOS ESPECIALES (generados por código, no necesitan archivos)
+   ===================================================================== */
+let ac = null;
+function tono(f, dur = .12, tipo = "sine", vol = .07, retraso = 0, f2){
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + retraso;
+    o.type = tipo; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .03);
+  } catch {}
+}
+const SFX = {
+  click:  () => tono(660, .09, "triangle", .05, 0, 900),
+  toque:  n => tono(392 * Math.pow(1.26, n), .4, "sine", .09),
+  error:  () => { tono(180, .28, "sawtooth", .045, 0, 110); tono(150, .25, "square", .025, .12, 90); },
+  ok:     () => [523, 659, 784, 1047].forEach((f, i) => tono(f, .55, "sine", .07, i * .1)),
+  llave:  () => { tono(300, .1, "square", .035); [880, 1320].forEach((f, i) => tono(f, .6, "sine", .06, .1 + i * .08)); },
+  pagina: () => tono(220, .4, "sine", .04, 0, 440)
+};
+/* Sonido suave en todos los botones (los toques de la puerta tienen el suyo) */
+document.addEventListener("pointerdown", e => {
+  if (e.target.closest("#puerta")) return;
+  if (e.target.closest("button, .boton, select")) SFX.click();
+});
+
+/* =====================================================================
+   ETAPA 0: MISIÓN DE IDENTIFICACIÓN
+   ===================================================================== */
+const NOMBRES_VALIDOS = ["ivan", "daniel", "ivaru", "iguan", "mrjefferson"];   /* sin tildes ni espacios */
+const PISTA_EXTRA = "[Error de sincronización] Pista adicional: Le curaste un 'bug' de cuatro meses con una taza caliente... intentá de nuevo.";
+
+/* La música de intriga arranca con el primer toque en pantalla (los navegadores no permiten antes) */
+let intrigaIniciada = false;
+document.addEventListener("pointerdown", () => {
+  if (intrigaIniciada) return;
+  intrigaIniciada = true;
+  $("reproductor").classList.remove("oculto");
+  sonar(2);
+});
+
+$("form-id").onsubmit = e => {
+  e.preventDefault();
+  const dicho = $("nombre").value.trim();
+  const caja = $("form-id");
+  if (!dicho){ $("pista-id").textContent = "[Sistema] Escribí un nombre primero."; return; }
+  const acierta = NOMBRES_VALIDOS.includes(limpiar(dicho));
+  avisar(`Etapa 0: Ayé escribió «${dicho.slice(0, 60)}» → ${acierta ? "ACERTÓ ✅" : "no coincide ❌"}`);
+  if (!acierta){
+    SFX.error();
+    $("pista-id").textContent = PISTA_EXTRA;
+    caja.classList.remove("temblor"); void caja.offsetWidth; caja.classList.add("temblor");
+    return;
+  }
+  $("nombre").blur();
+  SFX.ok(); sonar(0); llover(60);
+  $("holo").classList.remove("oculto");
+  setTimeout(() => {
+    $("holo").classList.add("oculto");
+    $("etapa0").classList.add("oculto");
+    $("puerta").classList.remove("oculto");
+    scrollTo(0, 0);
+  }, 3200);
+};
+
+/* =====================================================================
+   AVISOS AUTOMÁTICOS
+   ===================================================================== */
+if (!CANAL_AVISOS) $("nota-avisos").classList.add("oculto");
+function avisar(texto){
+  if (!CANAL_AVISOS) return;
+  fetch("https://ntfy.sh/" + CANAL_AVISOS, { method: "POST", body: texto }).catch(() => {});
+}
+
+/* Cuenta solo el tiempo con la carta abierta y la pantalla visible */
+let segundos = 0, reloj = null;
+function medirLectura(){
+  reloj = setInterval(() => { if (!document.hidden) segundos++; }, 1000);
+}
+function terminarLectura(){
+  if (!reloj) return;
+  clearInterval(reloj); reloj = null;
+  avisar(`Ayé estuvo ${Math.floor(segundos / 60)} min ${segundos % 60} s en la carta 💌`);
+}
+
+/* =====================================================================
+   LA SIGUIENTE TEMPORADA
+   ===================================================================== */
+/* [nombre, valor] */
+const OPCIONES = {
+  pluma:  [["Pluma 🪶", "400"], ["Marcador 🖊️", "700"], ["Lápiz ✏️", "lapiz"]],
+  letra:  [["Cursiva", "'Dancing Script', cursive"], ["Manuscrita", "'Caveat', cursive"], ["Notita", "'Shadows Into Light', cursive"], ["Clásica", "'Cormorant Garamond', serif"], ["Moderna", "'Plus Jakarta Sans', sans-serif"]],
+  tinta:  [["Azul noche", "#1d2a5b"], ["Carmesí", "#a81d43"], ["Negro", "#1b1b1f"], ["Violeta", "#5b3a8c"], ["Verde", "#1f5c46"]],
+  papel:  [["Crema", "#fbf3e2"], ["Blanco", "#ffffff"], ["Rosa", "#fde8ed"], ["Lavanda", "#eee9fb"], ["Celeste", "#e6f2fb"]],
+  tamano: [["Mediana", "22"], ["Grande", "26"], ["Chica", "18"]],
+  sello:  [["Corazón", "♥"], ["Estrella", "✦"], ["Flor", "✿"], ["Luna", "☾"], ["Ninguno", ""]]
+};
+for (const [id, lista] of Object.entries(OPCIONES)){
+  lista.forEach(([nombre, valor]) => $("op-" + id).add(new Option(nombre, valor)));
+  $("op-" + id).onchange = pintarHoja;
+}
+function estilo(){
+  const v = id => $("op-" + id).value;
+  const lapiz = v("pluma") === "lapiz";
+  return {
+    peso: lapiz ? "400" : v("pluma"), alfa: lapiz ? .65 : 1,
+    letra: v("letra"), tinta: v("tinta"), papel: v("papel"), tam: +v("tamano"), sello: v("sello")
+  };
+}
+function pintarHoja(){
+  const e = estilo();
+  Object.assign($("hoja").style, {
+    fontFamily: e.letra, fontWeight: e.peso, fontSize: e.tam + "px", background: e.papel,
+    color: e.tinta + (e.alfa < 1 ? "b0" : "")
+  });
+}
+try { $("hoja").value = localStorage.getItem("borrador") || ""; } catch {}
+$("hoja").oninput = () => { try { localStorage.setItem("borrador", $("hoja").value); } catch {} };
+pintarHoja();
+
+/* Convierte una carta en imagen PNG */
+async function imagenCarta(texto, e){
+  const fuente = `${e.peso} ${e.tam * 2}px ${e.letra}`;
+  try { await document.fonts.load(fuente, texto); } catch {}
+  const lienzo = document.createElement("canvas"), c = lienzo.getContext("2d");
+  const ancho = 1080, margen = 90, alto = e.tam * 3.2;
+  c.font = fuente;
+  const lineas = [];
+  texto.split("\n").forEach(parrafo => {
+    let linea = "";
+    parrafo.split(" ").forEach(palabra => {
+      const prueba = linea ? linea + " " + palabra : palabra;
+      if (c.measureText(prueba).width <= ancho - margen * 2) { linea = prueba; return; }
+      if (linea) lineas.push(linea);
+      linea = "";
+      for (const letra of palabra){   /* parte palabras larguísimas */
+        if (c.measureText(linea + letra).width > ancho - margen * 2){ lineas.push(linea); linea = ""; }
+        linea += letra;
+      }
+    });
+    lineas.push(linea);
+  });
+  lienzo.width = ancho;
+  lienzo.height = Math.max(1350, Math.ceil(margen * 2 + lineas.length * alto + 130));
+  c.fillStyle = e.papel; c.fillRect(0, 0, lienzo.width, lienzo.height);
+  c.font = fuente; c.fillStyle = e.tinta; c.textBaseline = "top"; c.globalAlpha = e.alfa;
+  lineas.forEach((l, i) => c.fillText(l, margen, margen + i * alto));
+  c.globalAlpha = 1; c.textAlign = "center"; c.font = "80px serif";
+  c.fillText(e.sello, ancho / 2, lienzo.height - 150);
+  const blob = await new Promise(ok => lienzo.toBlob(ok, "image/png"));
+  return blob;
+}
+function guardar(blob, nombre){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function bajarIvan(){
+  const texto = [...document.querySelectorAll(".papel p")].map(p => p.innerText.trim()).join("\n\n");
+  guardar(await imagenCarta(texto, { peso: "500", alfa: 1, letra: "'Cormorant Garamond', serif", tinta: "#3a1624", papel: "#fbf3e2", tam: 22, sello: "♥" }), "carta-de-ivan.png");
+}
+$("bajar-ivan").onclick = $("bajar-ivan2").onclick = $("bajar-ivan3").onclick = bajarIvan;
+
+function abrirEditor(distinto){
+  terminarLectura();
+  $("titulo-escribir").textContent = distinto ? "Tu sinceridad también vale" : "La siguiente temporada";
+  $("bajada-escribir").textContent = distinto
+    ? "No hay respuesta incorrecta. Si querés, contale a tu manera; y si preferís no escribir ahora, también está bien."
+    : "";
+  mostrar("escribir");
+  if (!distinto) setTimeout(() => $("nota-ivan").classList.add("on"), 1400);
+}
+/* Después de aceptar: ella elige si quiere escribir o finalizar */
+$("quiero-decir").onclick = () => {
+  avisar("✍️ Ayé eligió «También quiero decirte lo que siento»");
+  SFX.ok(); llover(70, true);
+  $("elegir-final").classList.add("oculto");
+  $("zona-escribir").classList.remove("oculto");
+  $("bajada-escribir").textContent = "Esta página la escribís vos. Sin apuro.";
+  $("zona-escribir").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+$("finalizar").onclick = () => {
+  avisar("🌸 Ayé tocó «Finalizar»");
+  SFX.ok(); llover(280, true);
+  $("elegir-final").classList.add("oculto");
+  $("despedida").classList.remove("oculto");
+  setTimeout(() => $("despedida").classList.add("on"), 60);
+  $("despedida").scrollIntoView({ behavior: "smooth", block: "center" });
+};
+function cartaEnviada(texto){
+  avisar(texto);
+  SFX.ok(); llover(280, true);
+}
+
+/* ACEPTO: te llega el aviso y se abre la hoja para escribir */
+$("temporada").onclick = () => {
+  avisar("✅ ACEPTO: Ayé tocó «Escribir la siguiente temporada»");
+  llover(120);
+  $("cierre").classList.add("oculto");   /* ya eligió: desaparecen las opciones */
+  sonar(3);                              /* música de cuando acepta */
+  abrirEditor(false);
+};
+/* NO ACEPTO: te llega el aviso, no se puede escribir y la historia termina */
+$("distinto").onclick = () => {
+  avisar("❌ NO ACEPTO: Ayé eligió que la historia termine acá");
+  terminarLectura();
+  $("cierre").classList.add("oculto");
+  mostrar("fin");
+};
+
+function hayTexto(){
+  if ($("hoja").value.trim()) return true;
+  $("estado").textContent = "Primero escribí algo en la hoja 🌷";
+  return false;
+}
+$("bajar-mia").onclick = async () => {
+  if (hayTexto()) guardar(await imagenCarta($("hoja").value, estilo()), "mi-carta.png");
+};
+
+/* Ella decide a quién y cuándo: se abre el menú de compartir del celular */
+$("enviar").onclick = async () => {
+  if (!hayTexto()) return;
+  const blob = await imagenCarta($("hoja").value, estilo());
+  const archivo = new File([blob], "mi-carta.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [archivo] })){
+    try { await navigator.share({ files: [archivo] }); $("estado").textContent = "Listo 💛"; cartaEnviada("💌 Ayé tocó «Enviar mi carta» y la compartió"); return; }
+    catch (error){
+      if (error.name === "AbortError") return;
+    }
+  }
+  guardar(blob, "mi-carta.png");
+  $("estado").textContent = "Descargué tu carta. Adjuntala en el chat con Iván 💛";
+  cartaEnviada("💌 Ayé tocó «Enviar mi carta» (se descargó para adjuntarla)");
+};
+
+/* =====================================================================
+   CIELO ESTRELLADO Y LLUVIA DE PÉTALOS
+   ===================================================================== */
+const cielo = $("cielo"), ctxC = cielo.getContext("2d");
+const lluvia = $("lluvia"), ctxL = lluvia.getContext("2d");
+const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, estrellas = [], fugaz = null, particulas = [];
+
+function ajustar(){
+  const nuevoAncho = innerWidth, cambio = nuevoAncho !== W;
+  W = nuevoAncho; H = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  [cielo, lluvia].forEach(c => {
+    c.width = W * dpr; c.height = H * dpr;
+    c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+  if (cambio) estrellas = Array.from({ length: Math.min(220, Math.floor(W * H / 5000)) }, () => ({
+    x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .2, fase: Math.random() * 6.28
+  }));
+}
+addEventListener("resize", ajustar);
+ajustar();
+
+function llover(cantidad, flores){
+  if (calma) return;
+  for (let i = 0; i < cantidad; i++) particulas.push({
+    x: Math.random() * W, y: -20 - Math.random() * H * .6,
+    vy: 1.2 + Math.random() * 1.8, tam: 4 + Math.random() * 6,
+    giro: Math.random() * 6.28, estrella: Math.random() < .4, flor: !!flores && Math.random() < .55,
+    color: ["#e8385f", "#ff9db1", "#f5d08a"][Math.floor(Math.random() * 3)]
+  });
+}
+
+function dibujar(t){
+  ctxC.clearRect(0, 0, W, H);
+  ctxC.fillStyle = "#fff";
+  estrellas.forEach(e => {
+    ctxC.globalAlpha = calma ? .6 : .35 + .5 * Math.abs(Math.sin(t / 1400 + e.fase));
+    ctxC.beginPath(); ctxC.arc(e.x * W, e.y * H, e.r, 0, 6.28); ctxC.fill();
+  });
+  ctxC.globalAlpha = 1;
+
+  if (!calma){
+    if (!fugaz && Math.random() < .004) fugaz = { x: Math.random() * W * .8, y: Math.random() * H * .4, vida: 1 };
+    if (fugaz){
+      const g = ctxC.createLinearGradient(fugaz.x, fugaz.y, fugaz.x - 110, fugaz.y - 55);
+      g.addColorStop(0, `rgba(245,208,138,${fugaz.vida})`); g.addColorStop(1, "rgba(245,208,138,0)");
+      ctxC.strokeStyle = g; ctxC.lineWidth = 1.6;
+      ctxC.beginPath(); ctxC.moveTo(fugaz.x, fugaz.y); ctxC.lineTo(fugaz.x - 110, fugaz.y - 55); ctxC.stroke();
+      fugaz.x += 8; fugaz.y += 4; fugaz.vida -= .015;
+      if (fugaz.vida <= 0) fugaz = null;
+    }
+  }
+
+  ctxL.clearRect(0, 0, W, H);
+  particulas = particulas.filter(p => p.y < H + 20);
+  particulas.forEach(p => {
+    p.y += p.vy; p.x += Math.sin(p.giro) * .8; p.giro += .025;
+    ctxL.save(); ctxL.translate(p.x, p.y); ctxL.rotate(p.giro);
+    ctxL.fillStyle = p.color; ctxL.globalAlpha = .85; ctxL.beginPath();
+    if (p.flor){
+      for (let k = 0; k < 5; k++){
+        ctxL.rotate(1.2566); ctxL.moveTo(p.tam * 1.25, 0);
+        ctxL.ellipse(p.tam * .7, 0, p.tam * .55, p.tam * .32, 0, 0, 6.283);
+      }
+    } else if (p.estrella){
+      for (let i = 0; i < 8; i++){
+        const r = i % 2 ? p.tam * .28 : p.tam, a = i * Math.PI / 4;
+        ctxL.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+    } else {
+      ctxL.ellipse(0, 0, p.tam, p.tam * .55, 0, 0, 6.28);
+    }
+    ctxL.fill();
+    if (p.flor){ ctxL.fillStyle = "#ffd36b"; ctxL.beginPath(); ctxL.arc(0, 0, p.tam * .3, 0, 6.283); ctxL.fill(); }
+    ctxL.restore();
+  });
+  requestAnimationFrame(dibujar);
+}
+requestAnimationFrame(dibujar);
+</script>
+</body>
+</html>
